@@ -222,7 +222,11 @@ export default function MainMenuPage() {
       event.currentTarget.setPointerCapture?.(event.pointerId)
       paranormalHoldTimeoutId = window.setTimeout(() => {
         paranormalHoldTriggered = true
-        window.location.href = '/paranormal'
+        if (typeof window.uproNavigate === "function") {
+          window.uproNavigate("/paranormal")
+        } else {
+          window.location.href = `${import.meta.env.BASE_URL}paranormal`
+        }
       }, 1500)
     }
 

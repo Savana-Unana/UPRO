@@ -50,7 +50,11 @@ export default function NormalPage() {
     holdTimer.current = window.setTimeout(() => {
       holdTriggered.current = true
       setIsHolding(false)
-      window.location.href = '/paranormal'
+      if (typeof window.uproNavigate === 'function') {
+        window.uproNavigate('/paranormal')
+      } else {
+        window.location.href = `${import.meta.env.BASE_URL}paranormal`
+      }
     }, 1500)
   }
 

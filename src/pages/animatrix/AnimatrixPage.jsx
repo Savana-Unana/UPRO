@@ -1,7 +1,7 @@
 import { mateSubBiomes, subBiomeOptions } from '../../utils/biomeData.js'
 /* eslint-disable no-unused-vars */
 import { useEffect } from 'react'
-import { buildTypingStats } from '../../utils/typingStats.js'
+import { buildTypeComboStats, buildTypingStats } from '../../utils/typingStats.js'
 import { buildEvolutionStageIndex, fetchMateBuckets, getBiomeImagePath, getMateStatus } from '../../utils/mateData'
 
 const pageStyles = ""
@@ -14,6 +14,7 @@ export default function AnimatrixPage() {
     document.body.setAttribute('style', "")
 
     let currentMode = "base";
+    let statsTypeFilter = null;
     let animatrixData = [];
     let allData = {}; // store all JSON data for cross-referencing
     let typesData = [];
@@ -748,7 +749,14 @@ export default function AnimatrixPage() {
           const hasValidId = m => getMateDisplayId(m) !== null;
           const statsMode = currentMode;
           const statsModeLabel = statsMode === "database" ? "Database" : (databaseModeLabels[statsMode] || statsMode || "Current");
-          const statsPool = getVisibleCardMates();
+          const statsPool = statsMode === "base"
+            ? [
+                ...(allData.base || []).map(mate => ({ ...mate, mode: "base" })),
+                ...(allData.event || [])
+                  .filter(mate => (mate.sourceMode || "base") === "base")
+                  .map(mate => ({ ...mate, mode: "event" }))
+              ]
+            : getVisibleCardMates();
 
           // -------------------- MODE STATS --------------------
           let modeHtml = `<section class="stats-section">
@@ -796,20 +804,59 @@ export default function AnimatrixPage() {
             <div class="typing-stats">`;
 
           sortedTypes.forEach(([type, t]) => {
-            typeHtml += `<div class="type-item">
+            typeHtml += `<button type="button" class="type-item stats-filter-button" data-stats-filter="single" data-stats-primary="${escapeHtml(type)}">
               <span class="type-name"><b>${type}</b></span>
               <div class="type-counts">
                 <span>All: ${t.all}/${t.allDen}</span> |
                 <span>Primary: ${t.primary}/${t.primaryDen}</span> |
+                <span>Secondary: ${t.secondary}/${t.secondaryDen}</span> |
                 <span>Para: ${t.para}/${t.paraDen}</span> |
                 <span>Solo: ${t.solo}/${t.soloDen}</span>
               </div>
-            </div>`;
+            </button>`;
           });
 
           typeHtml += `</div></section>`;
 
-          statsContent.innerHTML = modeHtml + missingNoHtml + typeHtml;
+          const comboRows = buildTypeComboStats(baseMons, typesData.map(type => type.name));
+          let comboHtml = `<section class="stats-section">
+            <h2>Type Combinations (${escapeHtml(statsModeLabel)})</h2>
+            <div class="typing-stats combo-stats">`;
+          comboRows.forEach(row => {
+            const [primary, secondary = ""] = row.types;
+            comboHtml += `<button type="button" class="type-item stats-filter-button" data-stats-filter="${row.kind}" data-stats-primary="${escapeHtml(primary)}" data-stats-secondary="${escapeHtml(secondary)}">
+              <span class="type-name"><b>${escapeHtml(row.label)}</b></span>
+              <span class="type-counts">${row.types.length === 1 ? row.count : `${row.count}+${row.paraCount}`}</span>
+            </button>`;
+          });
+          comboHtml += `</div></section>`;
+
+          statsContent.innerHTML = modeHtml + missingNoHtml + typeHtml + comboHtml;
+          statsContent.querySelectorAll("[data-stats-filter]").forEach(button => {
+            button.addEventListener("click", () => {
+              const kind = button.dataset.statsFilter;
+              const primary = button.dataset.statsPrimary || "";
+              const secondary = button.dataset.statsSecondary || "";
+              statsTypeFilter = { kind, primary, secondary };
+              clearCheckboxes(typeOptionsEl);
+              clearCheckboxes(type2OptionsEl);
+              clearCheckboxes(paraOptionsEl);
+              clearCheckboxes(versionOptionsEl);
+              clearCheckboxes(databaseTabOptionsEl);
+              clearCheckboxes(biomeOptionsEl);
+              clearCheckboxes(subBiomeOptionsEl);
+              clearCheckboxes(sequenceOptionsEl);
+              clearCheckboxes(bonusOptionsEl);
+              const allStatus = statusOptionsEl.querySelector('input[name="statusFilter"][value="all"]');
+              const allStages = stageOptionsEl.querySelector('input[name="stageFilter"][value="all"]');
+              if (allStatus) allStatus.checked = true;
+              if (allStages) allStages.checked = true;
+              syncNullTypeOptions();
+              search.value = "";
+              statsModal.classList.add("hidden");
+              loadMode(currentMode);
+            });
+          });
         }
 
       function renderCounts(obj, missingCount) {
@@ -874,6 +921,7 @@ export default function AnimatrixPage() {
       }
 
       function handleTypeFilterChange(event, container) {
+        statsTypeFilter = null;
         const changed = event.target.closest('input[type="checkbox"]');
         if (changed?.value === nullTypeFilterValue && changed.checked) {
           container.querySelectorAll(`input[type="checkbox"]:not([value="${nullTypeFilterValue}"])`)
@@ -986,16 +1034,19 @@ export default function AnimatrixPage() {
 
       // Clear buttons
       clearTypes.addEventListener("click", () => {
+        statsTypeFilter = null;
         clearCheckboxes(typeOptionsEl);
         syncNullTypeOptions();
         renderAnimatrix();
       });
       clearTypes2.addEventListener("click", () => {
+        statsTypeFilter = null;
         clearCheckboxes(type2OptionsEl);
         syncNullTypeOptions();
         renderAnimatrix();
       });
       clearParas.addEventListener("click", () => {
+        statsTypeFilter = null;
         clearCheckboxes(paraOptionsEl);
         renderAnimatrix();
       });
@@ -1044,6 +1095,7 @@ export default function AnimatrixPage() {
       // Mode switching
       modeButtons.forEach(btn => {
         btn.addEventListener("click", () => {
+          statsTypeFilter = null;
           listCostumeMode = false;
           modeButtons.forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
@@ -1652,7 +1704,8 @@ export default function AnimatrixPage() {
         // Bonus filters treat event entries as members of their original tab.
         // Events remain separated during ordinary browsing, but selecting a
         // bonus should not hide a match merely because it was moved to Events.
-        const sourceDataWithBonusEvents = selectedBonuses.length && listSidebarMode !== "event"
+        const includeStatsEvents = Boolean(statsTypeFilter) && listSidebarMode === "base";
+        const sourceDataWithBonusEvents = (selectedBonuses.length && listSidebarMode !== "event") || includeStatsEvents
           ? [
               ...sourceData,
               ...(allData.event || [])
@@ -1714,6 +1767,32 @@ export default function AnimatrixPage() {
             // update selections dim unavailable entries instead of hiding them.
             if (listCostumeMode && currentMode === "costumes") return true;
             if (!mateMatchesSearch(mate, term)) return false;
+            if (statsTypeFilter) {
+              const mateTypes = [...new Set((mate.types || []).filter(Boolean))];
+              if (statsTypeFilter.kind === "single" &&
+                  !mateTypes.includes(statsTypeFilter.primary) &&
+                  !(mate.paraTypes || []).includes(statsTypeFilter.primary)) return false;
+              if (statsTypeFilter.kind === "combo") {
+                const wanted = [statsTypeFilter.primary, statsTypeFilter.secondary].filter(Boolean).sort();
+                const actual = [...mateTypes].sort();
+                const isPydromaglar = String(mate.__groupName || mate.name || "").trim() === "Pydromaglar"
+                  || /(?:^|\s)Pydromaglar$/.test(String(mate.name || "").trim());
+                const pydromaglarMatch = isPydromaglar && mateTypes.length &&
+                  [...new Set([mateTypes[0], ...(mate.paraTypes || [])])]
+                    .map(primaryType => [primaryType, ...mateTypes.slice(1)].sort())
+                    .some(combo => combo.length === wanted.length && combo.every((type, index) => type === wanted[index]));
+                const normalMatch = isPydromaglar
+                  ? pydromaglarMatch
+                  : actual.length === wanted.length && actual.every((type, index) => type === wanted[index]);
+                const primary = mateTypes[0];
+                const paras = mate.paraTypes || [];
+                const paraMatch = !isPydromaglar && (wanted.length === 1
+                  ? primary === wanted[0] && paras.includes(wanted[0])
+                  : (primary === wanted[0] && paras.includes(wanted[1]))
+                    || (primary === wanted[1] && paras.includes(wanted[0])));
+                if (!normalMatch && !paraMatch) return false;
+              }
+            }
             if (selectedTypes.length) {
               if (!mate.types || !intersects(selectedTypes, mate.types)) return false;
             }
@@ -1855,7 +1934,7 @@ export default function AnimatrixPage() {
           if (mate.uniqueWidth) fields.push(["Unique Width", mate.uniqueWidth]);
           if (mate.uniqueWeight) fields.push(["Unique Weight", mate.uniqueWeight]);
           if (mate.uniqueFeature) fields.push(["Unique Feature", mate.uniqueFeature]);
-          if ((mate.mode || currentMode) === "sacred") {
+          if ((mate.mode || currentMode) === "base") {
             fields.push(
               ["Sacred Issue", mate.sacredIssue || "No entry yet"],
               ["Sacred Solution", mate.sacredSolution || "No entry yet"]

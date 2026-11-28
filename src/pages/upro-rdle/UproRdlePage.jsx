@@ -161,8 +161,13 @@ function runPageScript() {
     }
     const numeric = guess.inches !== undefined && target.inches !== undefined;
     const matches = numeric ? guess.inches === target.inches : guess.label.toLowerCase() === target.label.toLowerCase();
-    const arrow = numeric && !matches ? (guess.inches < target.inches ? " \u2191" : " \u2193") : "";
+    const arrow = numeric && !matches ? getDirectionArrow(guess.inches, target.inches) : "";
     return { label: guess.label + arrow, state: matches ? "green" : "red" };
+  }
+
+  function getDirectionArrow(guessValue, targetValue) {
+    if (guessValue === targetValue) return "";
+    return guessValue < targetValue ? " \u2191" : " \u2193";
   }
 
   function startDailyRound() {

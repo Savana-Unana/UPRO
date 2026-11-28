@@ -4706,3 +4706,35 @@ body.guesswho-page textarea {
   outline: 2px solid currentColor;
   border-radius: 8px;
 }
+
+#statsContent .typing-stats {
+  display: grid;
+  gap: 6px;
+}
+
+#statsContent .stats-filter-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #0ff8;
+  border-radius: 8px;
+  background: #202026;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+#statsContent .stats-filter-button:hover,
+#statsContent .stats-filter-button:focus-visible {
+  background: #29343a;
+  border-color: #0ff;
+}
+
+#statsContent .combo-stats .type-counts {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
