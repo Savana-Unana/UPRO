@@ -114,6 +114,8 @@ body.sudupro-page {
 }
 
 .sudupro-clue {
+  container-type: size;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -130,16 +132,20 @@ body.sudupro-page {
   flex-direction: column;
   align-items: center;
   gap: 5px;
-  max-width: 96%;
+  width: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
   box-sizing: border-box;
   padding: 8px 12px;
   border-radius: 6px;
   background: #000;
   color: #fff;
+  text-align: center;
 }
 
-.sudupro-clue span { color: #fff; font-size: 3.5rem; letter-spacing: .08em; text-transform: uppercase; }
-.sudupro-clue strong { font-size: clamp(3.5rem, 4.5vw, 4.9rem); line-height: 1; overflow-wrap: anywhere; }
+.sudupro-clue span { color: #fff; font-size: clamp(.8rem, 12cqw, 2rem); letter-spacing: .08em; text-transform: uppercase; overflow-wrap: anywhere; }
+.sudupro-clue strong { max-width: 100%; font-size: clamp(1rem, 20cqw, 3rem); line-height: .92; overflow-wrap: anywhere; }
 .sudupro-grid > .sudupro-clue,
 .sudupro-grid-row > .sudupro-clue { border-color: transparent; background: transparent; }
 .sudupro-type-icon { display: block; width: min(100%, 225px); max-height: 81px; object-fit: contain; image-rendering: auto; }
@@ -161,6 +167,7 @@ body.sudupro-page {
 .sudupro-stats p { margin: 0; color: #d4d9e2; font-size: 3.5rem; line-height: 1.2; text-align: center; }
 
 .sudupro-cell {
+  container-type: inline-size;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -175,7 +182,7 @@ body.sudupro-page {
 .sudupro-cell:not(:disabled):hover { background: #647086; }
 .sudupro-cell.is-filled { border-color: #090d13; background: #465266; }
 .sudupro-cell img { width: 80%; height: 72%; object-fit: contain; image-rendering: pixelated; }
-.sudupro-cell > span { max-width: 100%; font-size: 4.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sudupro-cell > span { max-width: 100%; font-size: clamp(1rem, 3.2cqw, 4.1rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .sudupro-footer {
   display: flex;
@@ -205,7 +212,7 @@ body.sudupro-page {
 .sudupro-modal-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 12px; background: rgba(0, 0, 0, .88); }
 .sudupro-modal,
 .sudupro-archive { position: relative; display: flex; flex-direction: column; box-sizing: border-box; border: 2px solid #000; border-radius: 12px; background: #0f1828; color: #fff; box-shadow: 0 24px 80px #000; }
-.sudupro-modal { width: min(100%, 720px); max-height: calc(100dvh - 24px); padding: 20px; }
+.sudupro-modal { width: min(100%, 720px); max-height: calc(100dvh - 24px); min-height: 0; padding: 20px; overflow: hidden; }
 .sudupro-archive { width: min(100%, 620px); max-height: min(720px, calc(100dvh - 30px)); padding: 28px; gap: 14px; text-align: center; }
 .sudupro-modal h2,
 .sudupro-archive h2 { margin: 0; font-size: 5.8rem; }
@@ -220,7 +227,7 @@ body.sudupro-page {
 .sudupro-intersection > span { font-size: 2rem; }
 .sudupro-modal > input { padding: 12px 14px; border: 2px solid #000; border-radius: 7px; outline: 0; background: #192842; color: #fff; font-size: 3.5rem; }
 .sudupro-modal > input:focus { border-color: #fff; }
-.sudupro-picker-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 9px; overflow: auto; }
+.sudupro-picker-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; min-height: 0; flex: 1 1 auto; margin-top: 9px; overflow: auto; }
 .sudupro-picker-list button { position: relative; display: flex; align-items: center; gap: 7px; min-width: 0; padding: 7px; border: 2px solid #000; border-radius: 7px; background: #192842; color: #fff; text-align: left; font-size: 2.8rem; cursor: pointer; }
 .sudupro-picker-list button:hover:not(:disabled) { border-color: #fff; }
 .sudupro-picker-list button:disabled { opacity: .3; }
@@ -244,10 +251,10 @@ body.sudupro-page {
   .sudupro-stats p { grid-column: 1 / -1; font-size: 2.2rem; }
   .sudupro-grid { width: 100%; aspect-ratio: 1; }
   .sudupro-clue { padding: 3px; }
-  .sudupro-clue span { font-size: 2rem; }
-  .sudupro-clue strong { font-size: 2.25rem; }
+  .sudupro-clue span { font-size: clamp(.65rem, 10cqw, 1.2rem); }
+  .sudupro-clue strong { font-size: clamp(.8rem, 16cqw, 1.8rem); }
   .sudupro-corner { font-size: 1.4rem; }
-  .sudupro-cell > span { font-size: 2.45rem; }
+  .sudupro-cell > span { font-size: clamp(.8rem, 3.2cqw, 1.6rem); }
   .sudupro-footer button { font-size: 2.1rem; }
   .sudupro-picker-list { grid-template-columns: repeat(2, 1fr); }
   .sudupro-modal { padding: 16px 10px; }
