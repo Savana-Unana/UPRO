@@ -98,7 +98,7 @@ function applyEntryProfile(form, profile = {}) {
   ]));
   return {
     ...form,
-    genderSplit: profile.genderSplit || entryNumberPlaceholder,
+    genderSplit: profile.genderSplit || "0/0",
     averageHeight: profile.averageHeight || entryNumberPlaceholder,
     averageLength: profile.averageLength || entryNumberPlaceholder,
     averageWidth: profile.averageWidth || entryNumberPlaceholder,

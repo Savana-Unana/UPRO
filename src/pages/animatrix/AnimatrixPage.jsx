@@ -30,6 +30,29 @@ export default function AnimatrixPage() {
     let versionInfoByName = new Map();
     let evolutionStageIndexes = new Map();
     const nullTypeFilterValue = "__null__";
+    const genderSplitLabels = new Map([
+      ["100/0", "Male"],
+      ["0/100", "Female"],
+      ["50/50", "Gender Even Split"],
+      ["0/0", "No Defined Gender"],
+      ["100/100", "Differently Gendered Entities"]
+    ]);
+
+    const normalizeGenderSplit = value => {
+      const split = String(value || "").trim();
+      return !split || /^(?:undefined|null|ungathered)$/i.test(split) ? "0/0" : split;
+    };
+    const getGenderSplitLabel = value => {
+      const split = normalizeGenderSplit(value);
+      const explicitLabel = genderSplitLabels.get(split);
+      if (explicitLabel) return explicitLabel;
+      const match = split.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
+      if (!match) return split;
+      const male = Number(match[1]);
+      const female = Number(match[2]);
+      if (male === female) return "Gender Even Split";
+      return male > female ? `${male}% Male` : `${female}% Female`;
+    };
 
       const animatrix = document.getElementById("animatrix");
       const gridView = document.getElementById("gridView");
@@ -54,6 +77,10 @@ export default function AnimatrixPage() {
       const paraPanel = document.getElementById("paraPanel");
       const paraOptionsEl = document.getElementById("paraOptions");
       const clearParas = document.getElementById("clearParas");
+      const genderToggle = document.getElementById("genderToggle");
+      const genderPanel = document.getElementById("genderPanel");
+      const genderOptionsEl = document.getElementById("genderOptions");
+      const clearGenders = document.getElementById("clearGenders");
       const versionToggle = document.getElementById("versionToggle");
       const versionPanel = document.getElementById("versionPanel");
       const versionOptionsEl = document.getElementById("versionOptions");
@@ -625,7 +652,6 @@ export default function AnimatrixPage() {
             sequences = (Array.isArray(sequenceData) ? sequenceData : []).map(sequence => sequence.name).filter(Boolean);
             sequenceMembers = new Map((Array.isArray(sequenceData) ? sequenceData : []).map(sequence => [sequence.name, new Set(sequence.members || [])]));
             populateFilterOptions(sequences, sequenceOptionsEl);
-            populateFilterOptions(["Paragons", "Pseudogons", "Shivers", "Acifiable", "Modes", "AI"], bonusOptionsEl);
             rebuildIdOrderRank(idOrder);
             allData = { 
               base: annotateMateOrder("base", mateBuckets.base || []), 
@@ -673,10 +699,35 @@ export default function AnimatrixPage() {
             allData.base.push(...lostMates);
             annotateMateOrder("base", allData.base);
             annotateMateOrder("event", allData.event);
+            const uniqueFeatures = [...new Set(Object.values(allData)
+              .flatMap(mates => Array.isArray(mates) ? mates : [])
+              .flatMap(mate => Array.isArray(mate.uniqueFeature) ? mate.uniqueFeature : [mate.uniqueFeature])
+              .map(feature => String(feature || "").trim())
+              .filter(feature => feature && !/^(?:no entry yet\.?|ungathered|undefined|null)$/i.test(feature)))]
+              .sort((left, right) => left.localeCompare(right));
+            populateFilterOptions([
+              "Paragons", "Pseudogons", "Shivers", "Acifiable", "Modes", "AI",
+              ...uniqueFeatures
+            ], bonusOptionsEl);
             rebuildRefIndexes();
             rebuildEvolutionStageIndexes();
             rebuildVersionOptions();
             populateFilterOptions(versionOptions, versionOptionsEl);
+            const genderSplits = [...new Set(Object.values(allData)
+              .flatMap(mates => Array.isArray(mates) ? mates : [])
+              .map(mate => normalizeGenderSplit(mate.genderSplit)))]
+              .sort((left, right) => {
+                const specialRank = split => split === "0/0" ? 1 : split === "100/100" ? 2 : 0;
+                const specialDifference = specialRank(left) - specialRank(right);
+                if (specialDifference) return specialDifference;
+                const [leftMale = 0, leftFemale = 0] = left.split("/").map(Number);
+                const [rightMale = 0, rightFemale = 0] = right.split("/").map(Number);
+                return (rightMale - rightFemale) - (leftMale - leftFemale) || left.localeCompare(right);
+              });
+            populateFilterOptions(genderSplits.map(split => ({
+              name: getGenderSplitLabel(split),
+              value: split
+            })), genderOptionsEl);
 
             loadMode("base");
 
@@ -841,6 +892,7 @@ export default function AnimatrixPage() {
               clearCheckboxes(typeOptionsEl);
               clearCheckboxes(type2OptionsEl);
               clearCheckboxes(paraOptionsEl);
+              clearCheckboxes(genderOptionsEl);
               clearCheckboxes(versionOptionsEl);
               clearCheckboxes(databaseTabOptionsEl);
               clearCheckboxes(biomeOptionsEl);
@@ -962,6 +1014,7 @@ export default function AnimatrixPage() {
       setupToggle(typeToggle, typePanel);
       setupToggle(type2Toggle, type2Panel);
       setupToggle(paraToggle, paraPanel);
+      setupToggle(genderToggle, genderPanel);
       setupToggle(versionToggle, versionPanel);
       setupToggle(databaseTabToggle, databaseTabPanel);
       setupToggle(biomeToggle, biomePanel);
@@ -1050,6 +1103,10 @@ export default function AnimatrixPage() {
         clearCheckboxes(paraOptionsEl);
         renderAnimatrix();
       });
+      clearGenders.addEventListener("click", () => {
+        clearCheckboxes(genderOptionsEl);
+        renderAnimatrix();
+      });
       clearVersions.addEventListener("click", () => {
         clearCheckboxes(versionOptionsEl);
         renderAnimatrix();
@@ -1080,6 +1137,7 @@ export default function AnimatrixPage() {
       typeOptionsEl.addEventListener("change", event => handleTypeFilterChange(event, typeOptionsEl));
       type2OptionsEl.addEventListener("change", event => handleTypeFilterChange(event, type2OptionsEl));
       paraOptionsEl.addEventListener("change", renderAnimatrix);
+      genderOptionsEl.addEventListener("change", renderAnimatrix);
       versionOptionsEl.addEventListener("change", () => loadMode(currentMode));
       databaseTabOptionsEl.addEventListener("change", () => loadMode(currentMode));
       biomeOptionsEl.addEventListener("change", () => {
@@ -1188,7 +1246,8 @@ export default function AnimatrixPage() {
               return aceGroup === exactGroup;
             });
           }
-          return false;
+          const uniqueFeatures = Array.isArray(mate.uniqueFeature) ? mate.uniqueFeature : [mate.uniqueFeature];
+          return uniqueFeatures.some(feature => String(feature || "").trim() === bonus);
         });
       }
 
@@ -1752,6 +1811,7 @@ export default function AnimatrixPage() {
         const requireSoloTyping = rawSelectedTypes.includes(nullTypeFilterValue)
           || rawSelectedTypes2.includes(nullTypeFilterValue);
         const selectedParas = getCheckedValues(paraOptionsEl);
+        const selectedGenders = getCheckedValues(genderOptionsEl);
         const selectedBonuses = getCheckedValues(bonusOptionsEl);
         const selectedVersions = getCheckedValues(versionOptionsEl);
         const selectedBiomes = modeSupportsBiomes(currentMode) ? getCheckedValues(biomeOptionsEl) : [];
@@ -1806,6 +1866,7 @@ export default function AnimatrixPage() {
             if (selectedParas.length) {
               if (!mate.paraTypes || !intersects(selectedParas, mate.paraTypes)) return false;
             }
+            if (selectedGenders.length && !selectedGenders.includes(normalizeGenderSplit(mate.genderSplit))) return false;
             if (!versionsPassFilter(mate, selectedVersions)) return false;
             if (modeSupportsBiomes(currentMode)) {
               const mateBiomes = getMateBiomes(mate);
@@ -1919,10 +1980,16 @@ export default function AnimatrixPage() {
         return `<span style="background:${t ? t.color : '#ccc'}">${escapeHtml(typeName)}</span>`;
       }
 
+      function getOptionalEntryText(...values) {
+        return values
+          .map(value => String(value || "").trim())
+          .find(value => value && !/^(?:no entry yet\.?|ungathered|undefined|null)$/i.test(value)) || "";
+      }
+
       function mateVitalsHtml(mate) {
         const profileHtml = () => {
           const fields = [
-            ["Gender Split", mate.genderSplit || "Ungathered"],
+            ["Gender Split", getGenderSplitLabel(mate.genderSplit)],
             ["Average Height", mate.averageHeight || mate.height || "Ungathered"],
             ["Average Length", mate.averageLength || "Ungathered"],
             ["Average Width", mate.averageWidth || "Ungathered"],
@@ -1933,18 +2000,24 @@ export default function AnimatrixPage() {
           if (mate.uniqueLength) fields.push(["Unique Length", mate.uniqueLength]);
           if (mate.uniqueWidth) fields.push(["Unique Width", mate.uniqueWidth]);
           if (mate.uniqueWeight) fields.push(["Unique Weight", mate.uniqueWeight]);
-          if (mate.uniqueFeature) fields.push(["Unique Feature", mate.uniqueFeature]);
-          if ((mate.mode || currentMode) === "base") {
-            fields.push(
-              ["Sacred Issue", mate.sacredIssue || "No entry yet"],
-              ["Sacred Solution", mate.sacredSolution || "No entry yet"]
-            );
+          const uniqueFeatures = asArray(mate.uniqueFeature)
+            .map(feature => getOptionalEntryText(feature))
+            .filter(Boolean);
+          if (uniqueFeatures.length) fields.push([
+            uniqueFeatures.length === 1 ? "Unique Feature" : "Unique Features",
+            uniqueFeatures.join(", ")
+          ]);
+          if ((mate.mode || currentMode) === "base" && getEvolutionStageInfo(mate).stages.has(1)) {
+            const sacredIssue = getOptionalEntryText(mate.sacredIssue);
+            const sacredSolution = getOptionalEntryText(mate.sacredSolution);
+            if (sacredIssue) fields.push(["Sacred Issue", sacredIssue]);
+            if (sacredSolution) fields.push(["Sacred Solution", sacredSolution]);
           }
           return fields.map(([label, value]) => `<p><b>${label}:</b> ${escapeHtml(value)}</p>`).join("");
         };
 
         if ((mate.mode || currentMode) === "costumes") {
-          const visualAppearance = mate.visualAppearance || mate.visualDescription;
+          const visualAppearance = getOptionalEntryText(mate.visualAppearance, mate.visualDescription);
           const reference = mate.reference || mate.referenceImage || mate.ref;
           const obtainable = Array.isArray(mate.versions) ? mate.versions.filter(Boolean).join(", ") : String(mate.versions || mate.firstObtainableUpdate || "").trim();
           const visualHtml = visualAppearance ? `<p><b>Visual Appearance:</b> ${escapeHtml(visualAppearance)}</p>` : "";
@@ -1966,8 +2039,9 @@ export default function AnimatrixPage() {
         const firstWildCatchable = mate.firstWildCatchableUpdate
           ? `<p><b>First Wild-Capturable Update:</b> ${escapeHtml(mate.firstWildCatchableUpdate)}</p>`
           : "";
-        const visualDescription = mate.visualDescription
-          ? `<p><b>Visual Description:</b> ${escapeHtml(mate.visualDescription)}</p>`
+        const visualDescriptionText = getOptionalEntryText(mate.visualDescription);
+        const visualDescription = visualDescriptionText
+          ? `<p><b>Visual Description:</b> ${escapeHtml(visualDescriptionText)}</p>`
           : "";
         const sequenceList = getMateSequences(mate);
         const sequenceHtml = sequenceList.length ? `<p><b>Sequences:</b> ${sequenceList.map(sequence => escapeHtml(sequence)).join(", ")}</p>` : "";
@@ -2729,6 +2803,15 @@ export default function AnimatrixPage() {
             <button id="clearParas" className="clear-btn">Clear</button>
           </div>
           <div className="options" id="paraOptions" />
+        </div>
+      </div>
+      <div className="multi-filter" id="genderFilterWrapper">
+        <button className="filter-toggle" id="genderToggle">Gender</button>
+        <div className="filter-panel" id="genderPanel" aria-hidden="true">
+          <div className="panel-actions">
+            <button id="clearGenders" className="clear-btn">Clear</button>
+          </div>
+          <div className="options" id="genderOptions" />
         </div>
       </div>
       {/* Version filters */}

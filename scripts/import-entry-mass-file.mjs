@@ -63,7 +63,7 @@ for (const rawLine of fs.readFileSync(sourcePath, 'utf8').split(/\r?\n/)) {
 
   current.sourceFields.push(label)
   if (fieldMap.has(label)) {
-    current.fields[fieldMap.get(label)] = value || (label.startsWith('Sacred ') ? 'No entry yet' : 'Ungathered')
+    current.fields[fieldMap.get(label)] = value || (label === 'Gender Split' ? '0/0' : label.startsWith('Sacred ') ? 'No entry yet' : 'Ungathered')
     currentEntry = ''
   } else if (entryLabels.has(label)) {
     currentEntry = label

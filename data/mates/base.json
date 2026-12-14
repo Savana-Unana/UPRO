@@ -11456,6 +11456,150 @@
     "category": "Buffmunk"
   },
   {
+    "name": "Majestar",
+    "forms": {
+      "base": [
+        {
+          "name": "Majestar",
+          "types": [
+            "Light"
+          ],
+          "paraTypes": [
+            ""
+          ],
+          "rarity": "Normal",
+          "evolvesTo": [],
+          "abilities": [],
+          "moves": [],
+          "image": "assets/images/mates/goner/Majestar.png",
+          "etymology": "Majesty + Star",
+          "firstScannableUpdate": "Unfound",
+          "firstWildCatchableUpdate": "Unfound"
+        }
+      ]
+    },
+    "category": "Majestar"
+  },
+  {
+    "name": "Wackodish",
+    "forms": {
+      "base": [
+        {
+          "name": "Wackodish",
+          "types": [
+            "Plant"
+          ],
+          "paraTypes": [
+            ""
+          ],
+          "rarity": "Normal",
+          "evolvesTo": [],
+          "abilities": [],
+          "moves": [],
+          "image": "assets/images/mates/goner/Wackodish.png",
+          "etymology": "Wacky + Oddish",
+          "firstScannableUpdate": "Unfound",
+          "firstWildCatchableUpdate": "Unfound"
+        }
+      ]
+    },
+    "category": "Wackodish"
+  },
+  {
+    "name": "Pillfer",
+    "forms": {
+      "base": [
+        {
+          "name": "Pillfer",
+          "types": [
+            "Gross"
+          ],
+          "paraTypes": [
+            ""
+          ],
+          "rarity": "Normal",
+          "evolvesTo": [
+            {
+              "name": "Gnablet",
+              "level": null
+            }
+          ],
+          "abilities": [],
+          "moves": [],
+          "biomes": [
+            "Perfecatoly Plains"
+          ],
+          "image": "assets/images/mates/goner/Pillfer.png",
+          "etymology": "Pill + Pilfer",
+          "firstScannableUpdate": "Update 5",
+          "firstWildCatchableUpdate": "Update 5"
+        }
+      ]
+    },
+    "category": "Pillfer"
+  },
+  {
+    "name": "Gnablet",
+    "forms": {
+      "base": [
+        {
+          "name": "Gnablet",
+          "types": [
+            "Gross"
+          ],
+          "paraTypes": [
+            ""
+          ],
+          "rarity": "Normal",
+          "evolvesTo": [
+            {
+              "name": "Larcenject",
+              "level": null
+            }
+          ],
+          "abilities": [],
+          "moves": [],
+          "biomes": [
+            "Perfecatoly Plains"
+          ],
+          "image": "assets/images/mates/goner/Gnablet.png",
+          "etymology": "Gnat + Nab + Tablet",
+          "firstScannableUpdate": "Update 5",
+          "firstWildCatchableUpdate": "Update 5"
+        }
+      ]
+    },
+    "category": "Gnablet"
+  },
+  {
+    "name": "Larcenject",
+    "forms": {
+      "base": [
+        {
+          "name": "Larcenject",
+          "types": [
+            "Gross",
+            "Air"
+          ],
+          "paraTypes": [
+            ""
+          ],
+          "rarity": "Savage",
+          "evolvesTo": [],
+          "abilities": [],
+          "moves": [],
+          "biomes": [
+            "Perfecatoly Plains"
+          ],
+          "image": "assets/images/mates/goner/Larcenject.png",
+          "firstScannableUpdate": "Update 5",
+          "firstWildCatchableUpdate": "Unfound"
+        }
+      ]
+    },
+    "category": "Larcenject"
+  },
+  {
     "name": "Shiver Shocks",
     "forms": {
       "base": [
@@ -19488,7 +19632,7 @@
           "biomes": [
             "New Canadia"
           ],
-          "image": "assets/images/mates/lost/MissingNo.png",
+          "image": "assets/images/mates/goner/Flurish.png",
           "etymology": "Flurry + Flourish",
           "firstScannableUpdate": "Demo 8",
           "firstWildCatchableUpdate": "Demo 8"
@@ -19534,13 +19678,30 @@
           "biomes": [
             "New Canadia"
           ],
-          "image": "assets/images/mates/goner/Frostent.png",
+          "image": "assets/images/mates/lost/MissingNo.png",
           "etymology": "Frosty + Omnipotent",
           "firstScannableUpdate": "Update 8",
           "firstWildCatchableUpdate": "Update 8"
         }
       ],
       "goner": [],
+      "ncanon": [
+        {
+          "name": "OG Frostent",
+          "types": [
+            "Ice",
+            "Air"
+          ],
+          "paraTypes": [
+            ""
+          ],
+          "rarity": "Normal",
+          "evolvesTo": [],
+          "abilities": [],
+          "moves": [],
+          "image": "assets/images/mates/lost/OGFrostent.png"
+        }
+      ],
       "costumes": [
         {
           "name": "LED Frostent",
@@ -22086,7 +22247,7 @@
           "biomes": [
             "Sunline City"
           ],
-          "image": "assets/images/mates/lost/MissingNo.png",
+          "image": "assets/images/mates/goner/Markara.png",
           "etymology": "Marker",
           "firstScannableUpdate": "Update 8",
           "firstWildCatchableUpdate": "Update 8"
@@ -25739,7 +25900,7 @@
               "Prairie of Dreams"
             ]
           },
-          "image": "assets/images/mates/lost/MissingNo.png",
+        "image": "assets/images/mates/goner/Carcrista.png",
           "etymology": "Carcass + Crystal",
           "firstScannableUpdate": "Update 10",
           "firstWildCatchableUpdate": "Update 10"
