@@ -4,7 +4,7 @@ let skipStaticActivated = false
 let skipStaticAudio
 
 function getSkipStaticAudio() {
-  skipStaticAudio ||= new Audio(`${import.meta.env.BASE_URL}assets/audio/static.mp3`)
+  skipStaticAudio ||= new Audio(`${import.meta.env.BASE_URL}assets/audio/Other/static.mp3`)
   skipStaticAudio.loop = true
   skipStaticAudio.volume = 0.08
   return skipStaticAudio

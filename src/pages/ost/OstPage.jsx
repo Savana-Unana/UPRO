@@ -986,9 +986,10 @@ const themeColors = {
   'Battle Theme': '#ef7474',
   'Ace Theme': '#f1bd58',
   'False Theme': '#b493e7',
+  'Inspo Theme': '#a0a0a0',
 }
 
-const themeTypeOrder = ['Game Theme', 'Overworld Theme', 'Battle Theme', 'Ace Theme', 'False Theme']
+const themeTypeOrder = ['Game Theme', 'Overworld Theme', 'Battle Theme', 'Ace Theme', 'False Theme', 'Inspo Theme']
 const progressOrder = ['Untouched', 'Composed', 'Finalized']
 
 const defaultCoverArt = 'assets/images/ui/Placeholder.png'
@@ -1140,13 +1141,16 @@ function normalizeMotif(motif) {
         .map(entry => {
           const song = entry?.song || entry?.name || entry?.track || ''
           const start = parseTime(entry?.start ?? entry?.from)
-          const end = parseTime(entry?.end ?? entry?.to)
+          const endValue = entry?.end ?? entry?.to
+          const end = parseTime(endValue)
 
-          if (!song || start === null || end === null || end <= start) {
+          if (!song || start === null || end === null || end < start) {
             return null
           }
 
-          return { song, start, end }
+          // Whole-second labels include that second. Decimal timestamps are exact.
+          const cutoff = String(endValue).includes('.') ? end : end + 1
+          return cutoff > start ? { song, start, end: cutoff } : null
         })
         .filter(Boolean)
       : [],
@@ -1379,13 +1383,15 @@ export default function OstPage() {
     () => new Set(currentMotif?.sections.map(section => section.song) || []),
     [currentMotif],
   )
+  const [activeSection, setActiveSection] = useState(null)
   const currentSegment = useMemo(() => {
     if (!currentTrack || !currentMotif) {
       return null
     }
 
+    if (activeSection?.song === currentTrack.name && currentMotif.sections.includes(activeSection)) return activeSection
     return currentMotif.sections.find(section => section.song === currentTrack.name) || null
-  }, [currentMotif, currentTrack])
+  }, [activeSection, currentMotif, currentTrack])
 
   const filteredTracks = useMemo(() => {
     const query = searchQuery.trim().toLowerCase()
@@ -1413,12 +1419,12 @@ export default function OstPage() {
     )
   }, [motifTrackNames, searchQuery, selectedComposer, selectedMotif, selectedProgress, selectedTheme, selectedVersion, tracks])
 
-  const playableTracks = useMemo(() => tracks.filter(track => track.playable), [tracks])
+  const playableTracks = useMemo(() => sortTracks(tracks.filter(track => track.playable)), [tracks])
   const playableFilteredTracks = useMemo(() => filteredTracks.filter(track => track.playable), [filteredTracks])
 
   useEffect(() => {
-    setOstSequence(playableFilteredTracks)
-  }, [playableFilteredTracks])
+    setOstSequence(playableTracks)
+  }, [playableTracks])
 
   const totalDuration = playableTracks.reduce((total, track) => total + (durations[track.key] || 0), 0)
   const currentDuration = durations[currentTrack?.key] || 0
@@ -1434,7 +1440,10 @@ export default function OstPage() {
   const detailProgressPercent = detailIsCurrent ? progressPercent : 0
 
   const filterOptions = useMemo(() => ({
-    composers: orderOptions(tracks.flatMap(getSongComposers), info.composers),
+    composers: orderOptions(
+      tracks.filter(track => track.themeType !== 'Inspo Theme').flatMap(getSongComposers),
+      info.composers,
+    ),
     themes: orderOptions(tracks.map(track => track.themeType), themeTypeOrder),
     versions: orderOptions(tracks.map(track => track.version), info.versions),
     progress: progressOrder,
@@ -1455,6 +1464,8 @@ export default function OstPage() {
       audio.src = currentTrack.file
       audio.load()
       audio.currentTime = currentSegment?.start || 0
+    } else if (currentSegment) {
+      audio.currentTime = currentSegment.start
     }
     setCurrentTime(audio.currentTime)
   }, [currentSegment, currentTrack, loopTrackKey])
@@ -1522,17 +1533,34 @@ export default function OstPage() {
     setIsPlaying(isCurrentlyPlaying => !isCurrentlyPlaying)
   }
 
+  function stepMotif(direction) {
+    const sections = currentMotif.sections
+    const index = sections.indexOf(currentSegment)
+    for (let step = 1; step <= sections.length; step++) {
+      const section = sections[(index + direction * step + sections.length) % sections.length]
+      const track = playableTracks.find(item => item.name === section.song)
+      if (!track) continue
+      setActiveSection(section)
+      if (section === currentSegment) audioRef.current.currentTime = section.start
+      playTrack(track)
+      return track
+    }
+    return null
+  }
+
   function playPreviousTrack() {
-    const trackList = playableFilteredTracks
+    if (currentSegment && !queue.length) return stepMotif(-1)
+    const trackList = queue.length ? playableFilteredTracks : playableTracks
     if (!trackList.length) return null
     const currentIndex = getCurrentIndex(trackList)
-    const previousTrack = trackList[Math.max(currentIndex - 1, 0)]
+    const previousTrack = trackList[currentIndex === 0 && !queue.length ? trackList.length - 1 : Math.max(currentIndex - 1, 0)]
     playTrack(previousTrack)
     return previousTrack
   }
 
   function playNextTrack() {
-    const trackList = playableFilteredTracks
+    if (currentSegment && !queue.length) return stepMotif(1)
+    const trackList = playableTracks
     if (!trackList.length) return null
 
     if (queue.length > 0) {
@@ -1610,15 +1638,7 @@ export default function OstPage() {
         setCurrentTime(currentSegment.start)
         return
       }
-      audio.currentTime = currentSegment.end
-      setCurrentTime(currentSegment.end)
-
-      if (queue.length > 0) {
-        playNextTrack()
-      } else {
-        audio.pause()
-        setIsPlaying(false)
-      }
+      playNextTrack()
       return
     }
 
@@ -1645,7 +1665,7 @@ export default function OstPage() {
       audio.removeEventListener('play', handlePlay)
       audio.removeEventListener('timeupdate', handleAudioTimeUpdate)
     }
-  }, [currentSegment, currentTrack, loopTrackKey, playableFilteredTracks, queue, queueMode])
+  }, [currentSegment, currentMotif, currentTrack, loopTrackKey, playableTracks, queue, queueMode])
 
   function resetFilters() {
     setSearchQuery('')
@@ -1738,6 +1758,7 @@ export default function OstPage() {
             <MultiSelectFilter id="ost-version-filter" label="Version" allLabel="All versions" options={filterOptions.versions} value={selectedVersion} onChange={setSelectedVersion} disabled={Boolean(selectedMotif)} />
             <SingleSelectFilter id="ost-motif-filter" label="Motifs" allLabel="All motifs" options={filterOptions.motifs} value={selectedMotif} onChange={value => {
               setSelectedMotif(value)
+              setActiveSection(null)
               setQueue([])
               setIsQueueOpen(false)
             }} />
@@ -1848,11 +1869,11 @@ export default function OstPage() {
                     {detailTrack.playable ? (
                       <div className="ost-player-center ost-detail-player">
                         <div className="ost-player-controls">
-                          <button className="ost-player-button" type="button" aria-label="Previous song" onClick={() => { const track=playPreviousTrack(); if(track)setDetailTrack(track) }} disabled={!playableFilteredTracks.length}>Prev</button>
+                          <button className="ost-player-button" type="button" aria-label="Previous song" onClick={() => { const track=playPreviousTrack(); if(track)setDetailTrack(track) }} disabled={!playableTracks.length}>Prev</button>
                           <button className="ost-player-button" type="button" onClick={() => handleTrackPlayback(detailTrack)}>
                             {detailIsCurrent && isPlaying ? 'Pause' : 'Play'}
                           </button>
-                          <button className="ost-player-button" type="button" aria-label="Next song" onClick={() => { const track=playNextTrack(); if(track)setDetailTrack(track) }} disabled={!playableFilteredTracks.length}>Next</button>
+                          <button className="ost-player-button" type="button" aria-label="Next song" onClick={() => { const track=playNextTrack(); if(track)setDetailTrack(track) }} disabled={!playableTracks.length}>Next</button>
                         </div>
                         <div className="ost-progress-row">
                           <span>{formatDuration(detailTime)}</span>
@@ -1915,13 +1936,13 @@ export default function OstPage() {
 
             <div className="ost-player-center">
               <div className="ost-player-controls">
-                <button className="ost-player-button" type="button" aria-label="Previous song" onClick={playPreviousTrack} disabled={!playableFilteredTracks.length}>
+                <button className="ost-player-button" type="button" aria-label="Previous song" onClick={playPreviousTrack} disabled={!playableTracks.length}>
                   Prev
                 </button>
                 <button className="ost-player-button" type="button" onClick={togglePlayback} disabled={!currentTrack?.playable}>
                   {isPlaying ? 'Pause' : 'Play'}
                 </button>
-                <button className="ost-player-button" type="button" aria-label="Next song" onClick={playNextTrack} disabled={!playableFilteredTracks.length}>
+                <button className="ost-player-button" type="button" aria-label="Next song" onClick={playNextTrack} disabled={!playableTracks.length}>
                   Next
                 </button>
               </div>

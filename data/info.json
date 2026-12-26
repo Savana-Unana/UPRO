@@ -310,17 +310,62 @@
   ],
   "motifs": [
     {
+      "name": "UPRO Motif",
+      "songs": [
+        {
+          "song": "UPRO",
+          "start": "0:00",
+          "end": "0:07"
+        },
+        {
+          "song": "UPRO (Old)",
+          "start": "0:13",
+          "end": "0:20"
+        },
+        {
+          "song": "Familiarity",
+          "start": "0:00",
+          "end": "0:10"
+        }
+      ]
+    },
+    {
       "name": "Skip Motif",
       "songs": [
         {
           "song": "UPRO",
+          "start": "0:22",
+          "end": "0:37"
+        },
+        {
+          "song": "UPRO (Old)",
           "start": "0:30",
-          "end": "0:38"
+          "end": "0:45"
         },
         {
           "song": "Familiarity",
-          "start": "0:09",
-          "end": "0:18"
+          "start": "0:29",
+          "end": "0:48"
+        }
+      ]
+    },
+    {
+      "name": "Perfecatoly Motif",
+      "songs": [
+        {
+          "song": "Perfecto (Lyricless)",
+          "start": "0:00",
+          "end": "0:11"
+        },
+        {
+          "song": "Count Perfecto",
+          "start": "0:11",
+          "end": "0:22"
+        },
+        {
+          "song": "Pizza Pasta",
+          "start": "0:17",
+          "end": "0:31"
         }
       ]
     },
@@ -330,7 +375,32 @@
         {
           "song": "On The Block",
           "start": "0:13",
-          "end": "0:53.00"
+          "end": "1:33"
+        },
+        {
+          "song": "Under the Harsh Sunlight",
+          "start": "1:04",
+          "end": "1:09"
+        }
+      ]
+    },
+    {
+      "name": "Forest Motif",
+      "songs": [
+        {
+          "song": "Humble Ashore",
+          "start": "0:00",
+          "end": "0:07"
+        },
+        {
+          "song": "Modest Ashore",
+          "start": "0:00",
+          "end": "0:07"
+        },
+        {
+          "song": "Call of the Wild",
+          "start": "0:00",
+          "end": "0:06"
         }
       ]
     },
@@ -340,12 +410,42 @@
         {
           "song": "Humble Ashore",
           "start": "0:15",
-          "end": "0:23"
+          "end": "0:30"
+        },
+        {
+          "song": "Twilight",
+          "start": "0:00",
+          "end": "0:16"
         },
         {
           "song": "Call of the Wild",
           "start": "0:12",
-          "end": "0:22"
+          "end": "0:24"
+        },
+        {
+          "song": "Forever Ashore",
+          "start": "0:22",
+          "end": "0:29"
+        },
+        {
+          "song": "Modest Ashore",
+          "start": "1:01",
+          "end": "1:09"
+        }
+      ]
+    },
+    {
+      "name": "Another World Motif 1",
+      "songs": [
+        {
+          "song": "Another World",
+          "start": "0:00",
+          "end": "0:17"
+        },
+        {
+          "song": "Dead Zone",
+          "start": "0:36",
+          "end": "0:55"
         }
       ]
     },
@@ -354,8 +454,183 @@
       "songs": [
         {
           "song": "Another World",
+          "start": "0:17",
+          "end": "0:37"
+        },
+        {
+          "song": "Wears and Tares",
+          "start": "1:22",
+          "end": "1:33"
+        },
+        {
+          "song": "Creator",
+          "start": "1:42",
+          "end": "1:49"
+        }
+      ]
+    },
+    {
+      "name": "Rise Motif",
+      "songs": [
+        {
+          "song": "Another World",
+          "start": "0:47",
+          "end": "0:59"
+        },
+        {
+          "song": "Dead Zone",
+          "start": "1:21",
+          "end": "1:49"
+        },
+        {
+          "song": "Dead Zone",
+          "start": "1:59",
+          "end": "2:07"
+        },
+        {
+          "song": "Amalgam",
+          "start": "1:04",
+          "end": "1:19"
+        }
+      ]
+    },
+    {
+      "name": "Relinquish Motif 1",
+      "songs": [
+        {
+          "song": "Relinquish",
           "start": "0:00",
-          "end": "1:04.47"
+          "end": "0:05"
+        },
+        {
+          "song": "Repression",
+          "start": "0:00",
+          "end": "0:03"
+        }
+      ]
+    },
+    {
+      "name": "Sanctuary Motif",
+      "songs": [
+        {
+          "song": "Spawn Point",
+          "start": "0:11",
+          "end": "0:23"
+        },
+        {
+          "song": "Dawn Point",
+          "start": "0:13",
+          "end": "0:26"
+        }
+      ]
+    },
+    {
+      "name": "Wading Motif 1",
+      "songs": [
+        {
+          "song": "Wading",
+          "start": "0:20",
+          "end": "0:30"
+        },
+        {
+          "song": "Bait",
+          "start": "0:07",
+          "end": "0:20"
+        }
+      ]
+    },
+    {
+      "name": "Wading Motif 2",
+      "songs": [
+        {
+          "song": "Wading",
+          "start": "0:31",
+          "end": "0:40"
+        },
+        {
+          "song": "Bait",
+          "start": "0:51",
+          "end": "1:03"
+        }
+      ]
+    },
+    {
+      "name": "Bait Motif 1",
+      "songs": [
+        {
+          "song": "Bait",
+          "start": "0:00",
+          "end": "0:07"
+        },
+        {
+          "song": "Low Tide",
+          "start": "0:00",
+          "end": "0:12"
+        }
+      ]
+    },
+    {
+      "name": "Low Tide Motif 1",
+      "songs": [
+        {
+          "song": "Low Tide",
+          "start": "0:55",
+          "end": "1:01"
+        },
+        {
+          "song": "Submerged",
+          "start": "0:30",
+          "end": "0:40"
+        }
+      ]
+    },
+    {
+      "name": "Demolition Motif",
+      "songs": [
+        {
+          "song": "Thalassophobia",
+          "start": "0:27",
+          "end": "0:33"
+        },
+        {
+          "song": "Tankslapper",
+          "start": "0:32",
+          "end": "0:38"
+        },
+        {
+          "song": "Desecration",
+          "start": "0:54",
+          "end": "1:00"
+        }
+      ]
+    },
+    {
+      "name": "Literally Thalassophobia",
+      "songs": [
+        {
+          "song": "Thalassophobia",
+          "start": "0:00",
+          "end": "2:02"
+        },
+        {
+          "song": "Tankslapper",
+          "start": "0:00",
+          "end": "2:01"
+        }
+      ]
+    },
+    {
+      "name": "Badlands Motif",
+      "songs": [
+        {
+          "song": "Distant Rumbles",
+          "start": "0:10",
+          "end": "0:15"
+        },
+        {
+          "song": "Tumbling Rumbles",
+          "start": "0:08",
+          "end": "0:13"
         }
       ]
     },
@@ -395,21 +670,6 @@
       ]
     },
     {
-      "name": "Sanctuary Motif",
-      "songs": [
-        {
-          "song": "Spawn Point",
-          "start": "0:11",
-          "end": "0:17"
-        },
-        {
-          "song": "Dawn Point",
-          "start": "0:14",
-          "end": "0:20"
-        }
-      ]
-    },
-    {
       "name": "Shop Motif",
       "songs": [
         {
@@ -418,92 +678,67 @@
           "end": "0:28"
         }
       ]
-    },
-    {
-      "name": "Water Motif",
-      "songs": [
-        {
-          "song": "Bait",
-          "start": "0:00",
-          "end": "1:30.31"
-        }
-      ]
-    },
-    {
-      "name": "Demolition Motif",
-      "songs": [
-        {
-          "song": "Desecration",
-          "start": "0:00",
-          "end": "2:13.56"
-        }
-      ]
     }
   ],
   "versions": [
     {
       "name": "Update 1",
       "title": "Update 1",
-      "image": "assets/images/ui/covers/Demo1.png"
+      "image": "assets/images/ui/covers/Up1.png"
     },
     {
       "name": "Update 2",
       "title": "Update 2",
-      "image": "assets/images/ui/covers/Demo2.png"
+      "image": "assets/images/ui/covers/Demo3.png"
     },
     {
       "name": "Update 3",
       "title": "Update 3",
-      "image": "assets/images/ui/covers/Demo3.png"
+      "image": "assets/images/ui/covers/Demo4.png"
     },
     {
       "name": "Update 4",
       "title": "Update 4",
-      "image": "assets/images/ui/covers/Demo4.png"
+      "image": "assets/images/ui/covers/Demo5.png"
     },
     {
       "name": "Update 5",
       "title": "Update 5",
-      "image": "assets/images/ui/covers/Demo5.png"
+      "image": "assets/images/ui/covers/Demo6.png"
+    },
+    {
+      "name": "Update 5.5",
+      "title": "Update 5.5",
+      "image": "assets/images/ui/covers/Demo6.5.png"
     },
     {
       "name": "Update 6",
       "title": "Update 6",
-      "image": "assets/images/ui/covers/Demo6.png"
-    },
-    {
-      "name": "Update 6.5",
-      "title": "Update 6.5",
-      "image": "assets/images/ui/covers/Demo6.5.png"
+      "image": "assets/images/ui/covers/Demo7.png"
     },
     {
       "name": "Update 7",
       "title": "Update 7",
-      "image": "assets/images/ui/covers/Demo7.png"
+      "image": "assets/images/ui/covers/Demo8.png"
+    },
+    {
+      "name": "Update 7.5",
+      "title": "Update 7.5",
+      "image": "assets/images/ui/covers/Demo8.5.png"
     },
     {
       "name": "Update 8",
       "title": "Update 8",
-      "image": "assets/images/ui/covers/Demo8.png"
-    },
-    {
-      "name": "Update 8.5",
-      "title": "Update 8.5",
-      "image": "assets/images/ui/covers/Demo8.5.png"
+      "image": "assets/images/ui/covers/Demo9.png"
     },
     {
       "name": "Update 9",
       "title": "Update 9",
-      "image": "assets/images/ui/covers/Demo9.png"
-    },
-    {
-      "name": "Update 10",
-      "title": "Update 10",
       "image": "assets/images/ui/covers/Demo10.png"
     },
     {
-      "name": "Update 10.5",
-      "title": "Update 10.5",
+      "name": "Update 9.5",
+      "title": "Update 9.5",
       "image": "assets/images/ui/covers/Demo10.5.png"
     },
     {

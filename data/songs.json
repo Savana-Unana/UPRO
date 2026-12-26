@@ -1,7 +1,7 @@
 [
   {
     "name": "UPRO",
-    "file": "assets/audio/UPRO.mp3",
+    "file": "assets/audio/Official/UPRO.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Game Theme",
     "progress": "Composed",
@@ -12,7 +12,7 @@
   {
     "name": "UPRO (Old)",
     "sibling": "UPRO",
-    "file": "assets/audio/UPROld.mp3",
+    "file": "assets/audio/Official/UPROld.mp3",
     "composer": "JakeDaCake",
     "themeType": "False Theme",
     "progress": "Finalized",
@@ -33,7 +33,7 @@
   {
     "name": "Perfecto (Lyricless)",
     "sibling": "Perfecto",
-    "file": "assets/audio/Perfecto_Lyricless.mp3",
+    "file": "assets/audio/Official/Perfecto_Lyricless.mp3",
     "composer": "OctoKing",
     "themeType": "Game Theme",
     "progress": "Finalized",
@@ -44,17 +44,17 @@
   {
     "name": "Count Perfecto",
     "sibling": "Perfecto",
-    "file": "assets/audio/Count_Perfecto.mp3",
+    "file": "assets/audio/Official/Count_Perfecto.mp3",
     "composer": "OctoKing",
     "themeType": "Game Theme",
     "progress": "Finalized",
     "description": "",
     "description-title": "Perfecatoly's Ad Music Hollow Mix",
-    "Version": "Update 10.5"
+    "Version": "Update 9.5"
   },
   {
     "name": "Familiarity",
-    "file": "assets/audio/Familiarity.mp3",
+    "file": "assets/audio/Official/Familiarity.mp3",
     "composer": "AriFilms",
     "themeType": "Overworld Theme",
     "progress": "Finalized",
@@ -69,12 +69,12 @@
     "themeType": "Game Theme",
     "progress": "Untouched",
     "description": "",
-    "description-title": "Update 1's Opening",
+    "description-title": "Update 1's Forest Opening",
     "Version": "Update 1"
   },
   {
     "name": "On The Block",
-    "file": "assets/audio/OnTheBlock.mp3",
+    "file": "assets/audio/Official/OnTheBlock.mp3",
     "composer": "Jimm560",
     "themeType": "Battle Theme",
     "progress": "Finalized",
@@ -84,7 +84,7 @@
   },
   {
     "name": "Humble Ashore",
-    "file": "assets/audio/HumbleAshore.mp3",
+    "file": "assets/audio/Official/HumbleAshore.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Overworld Theme",
     "progress": "Finalized",
@@ -94,7 +94,7 @@
   },
   {
     "name": "Twilight",
-    "file": "assets/audio/TwilightAshore.mp3",
+    "file": "assets/audio/Official/TwilightAshore.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Overworld Theme",
     "progress": "Finalized",
@@ -104,7 +104,7 @@
   },
   {
     "name": "Call of the Wild",
-    "file": "assets/audio/CalloftheWild.mp3",
+    "file": "assets/audio/Official/CalloftheWild.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Battle Theme",
     "progress": "Finalized",
@@ -114,7 +114,7 @@
   },
   {
     "name": "Another World",
-    "file": "assets/audio/AnotherWorld.mp3",
+    "file": "assets/audio/Official/AnotherWorld.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Game Theme",
     "progress": "Finalized",
@@ -124,7 +124,7 @@
   },
   {
     "name": "Evolution",
-    "file": "assets/audio/Evolution.mp3",
+    "file": "assets/audio/Official/Evolution.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Game Theme",
     "progress": "Finalized",
@@ -134,7 +134,7 @@
   },
   {
     "name": "Relinquish",
-    "file": "assets/audio/Relinquish.mp3",
+    "file": "assets/audio/Official/Relinquish.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Battle Theme",
     "progress": "Finalized",
@@ -144,7 +144,7 @@
   },
   {
     "name": "Repression",
-    "file": "assets/audio/Repression.mp3",
+    "file": "assets/audio/Official/Repression.mp3",
     "composer": "JakeDaCake",
     "themeType": "Battle Theme",
     "progress": "Finalized",
@@ -154,7 +154,7 @@
   },
   {
     "name": "Spawn Point",
-    "file": "assets/audio/SpawnPoint.mp3",
+    "file": "assets/audio/Official/SpawnPoint.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Overworld Theme",
     "progress": "Finalized",
@@ -164,7 +164,7 @@
   },
   {
     "name": "Wears and Tares",
-    "file": "assets/audio/WearsAndTares.mp3",
+    "file": "assets/audio/Official/WearsAndTares.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Overworld Theme",
     "progress": "Finalized",
@@ -174,7 +174,7 @@
   },
   {
     "name": "Dawn Point",
-    "file": "assets/audio/DawnPoint.mp3",
+    "file": "assets/audio/Official/DawnPoint.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Overworld Theme",
     "progress": "Finalized",
@@ -184,7 +184,7 @@
   },
   {
     "name": "Calm After The Storm",
-    "file": "assets/audio/CalmAfterTheStorm.mp3",
+    "file": "assets/audio/Official/CalmAfterTheStorm.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Overworld Theme",
     "progress": "Finalized",
@@ -194,7 +194,7 @@
   },
   {
     "name": "Pizza Pasta",
-    "file": "assets/audio/PizzaPasta.mp3",
+    "file": "assets/audio/Official/PizzaPasta.mp3",
     "composer": "OctoKing",
     "themeType": "Overworld Theme",
     "progress": "Composed",
@@ -214,7 +214,7 @@
   },
   {
     "name": "Wading",
-    "file": "assets/audio/Wading.mp3",
+    "file": "assets/audio/Official/Wading.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Overworld Theme",
     "progress": "Finalized",
@@ -224,7 +224,7 @@
   },
   {
     "name": "Bait",
-    "file": "assets/audio/Bait.mp3",
+    "file": "assets/audio/Official/Bait.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Battle Theme",
     "progress": "Finalized",
@@ -244,7 +244,7 @@
   },
   {
     "name": "Low Tide",
-    "file": "assets/audio/LowTide.mp3",
+    "file": "assets/audio/Official/LowTide.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Ace Theme",
     "progress": "Finalized",
@@ -254,7 +254,7 @@
   },
   {
     "name": "Thalassophobia",
-    "file": "assets/audio/Thalassophobia.mp3",
+    "file": "assets/audio/Official/Thalassophobia.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Overworld Theme",
     "progress": "Finalized",
@@ -264,7 +264,7 @@
   },
   {
     "name": "Desecration",
-    "file": "assets/audio/Desecration.mp3",
+    "file": "assets/audio/Official/Desecration.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Battle Theme",
     "progress": "Finalized",
@@ -274,7 +274,7 @@
   },
   {
     "name": "Forever Ashore",
-    "file": "assets/audio/ForeverAshore.mp3",
+    "file": "assets/audio/Official/ForeverAshore.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Game Theme",
     "progress": "Composed",
@@ -294,7 +294,7 @@
   },
   {
     "name": "Tankslapper",
-    "file": "assets/audio/Tankslapper.mp3",
+    "file": "assets/audio/Official/Tankslapper.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Game Theme",
     "progress": "Finalized",
@@ -304,7 +304,7 @@
   },
   {
     "name": "Submerged",
-    "file": "assets/audio/Submerged.mp3",
+    "file": "assets/audio/Official/Submerged.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Overworld Theme",
     "progress": "Composed",
@@ -324,7 +324,7 @@
   },
   {
     "name": "Dead Zone",
-    "file": "assets/audio/DeadZone.mp3",
+    "file": "assets/audio/Official/DeadZone.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Ace Theme",
     "progress": "Finalized",
@@ -334,83 +334,83 @@
   },
   {
     "name": "Modest Ashore",
-    "file": "assets/audio/ModestAshore.mp3",
+    "file": "assets/audio/Official/ModestAshore.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Overworld Theme",
     "progress": "Composed",
     "description": "",
     "description-title": "Further Forest Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
     "name": "Victory Row",
-    "file": null,
-    "composer": "Untaken",
+    "file": "assets/audio/Official/VictoryRow.mp3",
+    "composer": "OctoKing",
     "themeType": "Overworld Theme",
-    "progress": "Untouched",
+    "progress": "Composed",
     "description": "",
     "description-title": "River Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
     "name": "Distant Rumbles",
-    "file": "assets/audio/DistantRumbles.mp3",
+    "file": "assets/audio/Official/DistantRumbles.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Overworld Theme",
     "progress": "Finalized",
     "description": "",
     "description-title": "Badlands Bridge Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
     "name": "A Second Look",
     "file": null,
-    "composer": "Glitched 0ut",
+    "composer": "Untaken",
     "themeType": "Game Theme",
     "progress": "Untouched",
     "description": "",
-    "description-title": "Update 2's Opening",
-    "Version": "Update 2"
+    "description-title": "Update 1's Badlands Opening",
+    "Version": "Update 1"
   },
   {
     "name": "Stop Right There!",
     "file": null,
-    "composer": "OctoKing",
+    "composer": "Untaken",
     "themeType": "Overworld Theme",
     "progress": "Untouched",
     "description": "",
     "description-title": "Sheriff Party Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
     "name": "Tumbling Rumbles",
-    "file": "assets/audio/TumblingRumbles.mp3",
+    "file": "assets/audio/Official/TumblingRumbles.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Overworld Theme",
     "progress": "Finalized",
     "description": "",
     "description-title": "Badlands Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
     "name": "Dwindling Rumbles",
     "file": null,
-    "composer": "Untaken",
+    "composer": "Glitched 0ut",
     "themeType": "Overworld Theme",
     "progress": "Untouched",
     "description": "",
     "description-title": "Badlands Night Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
     "name": "Where The Sun Burns Brightest",
     "file": null,
-    "composer": "Untaken",
+    "composer": "Glitched 0ut",
     "themeType": "Battle Theme",
     "progress": "Untouched",
     "description": "",
     "description-title": "Badlands Battle Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
     "name": "Shelterbelt",
@@ -420,17 +420,17 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Oasis Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
     "name": "Under the Harsh Sunlight",
-    "file": "assets/audio/UnderTheHarshSunlight.mp3",
+    "file": "assets/audio/Official/UnderTheHarshSunlight.mp3",
     "composer": "JakeDaCake + OctoKing",
     "themeType": "Overworld Theme",
     "progress": "Finalized",
     "description": "",
     "description-title": "Backland Town Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
     "name": "Rootin Beer and Tootin Here",
@@ -440,7 +440,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Radioactive Saloon Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
     "name": "Under the Cool Lanternlight",
@@ -450,87 +450,107 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Backland Town Night Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
-    "name": "Tomb",
+    "name": "Detective",
     "file": null,
     "composer": "Untaken",
     "themeType": "Overworld Theme",
     "progress": "Untouched",
     "description": "",
+    "description-title": "Detective Skip Theme",
+    "Version": "Update 1"
+  },
+  {
+    "name": "Infamiliarity",
+    "file": null,
+    "composer": "Untaken",
+    "themeType": "Overworld Theme",
+    "progress": "Untouched",
+    "description": "",
+    "description-title": "Interrogation Detective Skip Theme",
+    "Version": "Update 1"
+  },
+  {
+    "name": "Tomb",
+    "file": null,
+    "composer": "OctoKing",
+    "themeType": "Overworld Theme",
+    "progress": "Untouched",
+    "description": "",
     "description-title": "Pyramid Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
     "name": "Unearthed",
     "file": null,
-    "composer": "Untaken",
+    "composer": "OctoKing",
     "themeType": "Battle Theme",
     "progress": "Untouched",
     "description": "",
     "description-title": "Pyramid Battle Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
-    "name": "Some Kinda Inconspicious Piece",
+    "name": "Some Perfectly Inconspicious Theme / Some Kinda Inconspicious Piece",
     "file": null,
     "composer": "Untaken",
     "themeType": "Overworld Theme",
     "progress": "Untouched",
     "description": "",
     "description-title": "MT Party Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
     "name": "Quaranteaming",
     "file": null,
-    "composer": "Untaken",
+    "composer": "OctoKing",
     "themeType": "Battle Theme",
     "progress": "Untouched",
     "description": "",
     "description-title": "Pyramid Unfair Battle Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
     "name": "Evacuation",
     "file": null,
-    "composer": "Untaken",
+    "composer": "OctoKing",
     "themeType": "Overworld Theme",
     "progress": "Untouched",
     "description": "",
     "description-title": "Earth Gauntlet Chase Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
     "name": "Tremors",
     "file": null,
-    "composer": "Untaken",
+    "composer": "OctoKing",
     "themeType": "Battle Theme",
     "progress": "Untouched",
     "description": "",
     "description-title": "Earth Gauntlet Chase Battle Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
     "name": "Troubling Rumbles",
     "file": null,
-    "composer": "Untaken",
+    "composer": "OctoKing",
     "themeType": "Game Theme",
     "progress": "Untouched",
     "description": "",
     "description-title": "Earth Gauntlet Acify Mini-Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
     "name": "Cataclysm",
     "file": null,
-    "composer": "Untaken",
+    "composer": "OctoKing",
     "themeType": "Ace Theme",
     "progress": "Untouched",
     "description": "",
     "description-title": "Earth Gauntlet Ace Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
     "name": "Stasis",
@@ -540,7 +560,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Frostbite Battle Theme",
-    "Version": "Update 2"
+    "Version": "Update 1"
   },
   {
     "name": "Swinging In The Wild",
@@ -550,7 +570,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Rainforest Theme",
-    "Version": "Update 3"
+    "Version": "Update 2"
   },
   {
     "name": "Raining Parade",
@@ -560,7 +580,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Rainforest Battle Theme",
-    "Version": "Update 3"
+    "Version": "Update 2"
   },
   {
     "name": "Relaxing In The Wild",
@@ -570,7 +590,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Cherry Grove Theme",
-    "Version": "Update 3"
+    "Version": "Update 2"
   },
   {
     "name": "Gairaigo Shift",
@@ -580,7 +600,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Cherry Grove Battle Theme",
-    "Version": "Update 3"
+    "Version": "Update 2"
   },
   {
     "name": "Bouncing In The Wild",
@@ -590,7 +610,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Mushroom Marsh Theme",
-    "Version": "Update 3"
+    "Version": "Update 2"
   },
   {
     "name": "Doom and Shroom",
@@ -600,7 +620,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Mushroom Marsh Battle Theme",
-    "Version": "Update 3"
+    "Version": "Update 2"
   },
   {
     "name": "Wandering In The Wild",
@@ -610,7 +630,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Garden Grounds Theme",
-    "Version": "Update 3"
+    "Version": "Update 2"
   },
   {
     "name": "Garden Warfare",
@@ -620,7 +640,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Garden Grounds Battle Theme",
-    "Version": "Update 3"
+    "Version": "Update 2"
   },
   {
     "name": "Everhold",
@@ -630,7 +650,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Everhold Theme",
-    "Version": "Update 3"
+    "Version": "Update 2"
   },
   {
     "name": "Everbright",
@@ -640,7 +660,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Everhold Night Theme",
-    "Version": "Update 3"
+    "Version": "Update 2"
   },
   {
     "name": "Depredation",
@@ -650,7 +670,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Demolition Normal Battle Theme",
-    "Version": "Update 3"
+    "Version": "Update 2"
   },
   {
     "name": "Deforestation",
@@ -660,17 +680,17 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "",
-    "Version": "Update 3"
+    "Version": "Update 2"
   },
   {
     "name": "Reminiscence",
-    "file": "assets/audio/Reminiscence.mp3",
+    "file": "assets/audio/Official/Reminiscence.mp3",
     "composer": "Glitched 0ut",
     "themeType": "Overworld Theme",
     "progress": "Finalized",
     "description": "",
     "description-title": "Kal Flashback Theme",
-    "Version": "Update 3"
+    "Version": "Update 2"
   },
   {
     "name": "Chip Away",
@@ -680,7 +700,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Wild Chip Battle Theme",
-    "Version": "Update 3"
+    "Version": "Update 2"
   },
   {
     "name": "Plant Gauntlet Theme",
@@ -690,7 +710,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Plant Gauntlet Theme",
-    "Version": "Update 3"
+    "Version": "Update 2"
   },
   {
     "name": "Dereliction",
@@ -700,17 +720,17 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Demo+Repo Battle Theme",
-    "Version": "Update 3"
+    "Version": "Update 2"
   },
   {
-    "name": "Update 3 Secret Boss Theme",
+    "name": "Update 2 Secret Boss Theme",
     "file": null,
     "composer": "Untaken",
     "themeType": "Overworld Theme",
     "progress": "Untouched",
     "description": "",
     "description-title": "Secret Boss Theme",
-    "Version": "Update 3"
+    "Version": "Update 2"
   },
   {
     "name": "Ghosttown",
@@ -720,7 +740,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Empty Meridian Bay Theme",
-    "Version": "Update 4"
+    "Version": "Update 3"
   },
   {
     "name": "Road Cross",
@@ -730,7 +750,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Empty Meridian Bay Battle Theme",
-    "Version": "Update 4"
+    "Version": "Update 3"
   },
   {
     "name": "Reign of the Pyre",
@@ -740,7 +760,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Reposition HQ Theme",
-    "Version": "Update 4"
+    "Version": "Update 3"
   },
   {
     "name": "Reaping",
@@ -750,7 +770,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Reposition Elite Battle Theme",
-    "Version": "Update 4"
+    "Version": "Update 3"
   },
   {
     "name": "Reelevation",
@@ -760,7 +780,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Reposition HQ Elevator Theme",
-    "Version": "Update 4"
+    "Version": "Update 3"
   },
   {
     "name": "Revelation",
@@ -770,7 +790,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Reposition Acify Mini-Theme",
-    "Version": "Update 4"
+    "Version": "Update 3"
   },
   {
     "name": "Repossession",
@@ -780,7 +800,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Reposition Ace Theme",
-    "Version": "Update 4"
+    "Version": "Update 3"
   },
   {
     "name": "Oh No! I Have Been Captured! This Capsule Is Super Big! I Hope I Don't Get Repositioned!",
@@ -790,7 +810,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Captured Theme",
-    "Version": "Update 4"
+    "Version": "Update 3"
   },
   {
     "name": "Ghostland",
@@ -800,7 +820,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Alcatraz Theme",
-    "Version": "Update 4"
+    "Version": "Update 3"
   },
   {
     "name": "Beyond Death",
@@ -810,7 +830,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Spectral Gauntlet Theme",
-    "Version": "Update 4"
+    "Version": "Update 3"
   },
   {
     "name": "Unfinished Business",
@@ -820,7 +840,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Spectral Gauntlet Battle Theme",
-    "Version": "Update 4"
+    "Version": "Update 3"
   },
   {
     "name": "Refamiliarize",
@@ -830,7 +850,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Spectral Gauntlet Skip Battle Theme",
-    "Version": "Update 4"
+    "Version": "Update 3"
   },
   {
     "name": "Out of Body Experience",
@@ -840,7 +860,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Spectral Gauntlet Acify Mini-Theme",
-    "Version": "Update 4"
+    "Version": "Update 3"
   },
   {
     "name": "The Truth of the Soul",
@@ -850,7 +870,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Spectral Gauntlet Ace Theme",
-    "Version": "Update 4"
+    "Version": "Update 3"
   },
   {
     "name": "Lost Cause",
@@ -860,7 +880,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Empty Alcatraz Theme",
-    "Version": "Update 4"
+    "Version": "Update 3"
   },
   {
     "name": "Renegade Trouncing",
@@ -870,7 +890,7 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Skip Squad Battle Theme",
-    "Version": "Update 4"
+    "Version": "Update 3"
   },
   {
     "name": "Silent Treatment",
@@ -880,11 +900,11 @@
     "progress": "Untouched",
     "description": "",
     "description-title": "Cerebrilith Battle Theme",
-    "Version": "Update 4"
+    "Version": "Update 3"
   },
   {
     "name": "Just Kidding",
-    "file": "assets/audio/JustKidding.mp3",
+    "file": "assets/audio/Other/JustKidding.mp3",
     "composer": "Jimm560",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -893,7 +913,7 @@
   },
   {
     "name": "Midnight Ashore",
-    "file": "assets/audio/MidnightAshore.mp3",
+    "file": "assets/audio/Other/MidnightAshore.mp3",
     "composer": "Glitched 0ut",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -902,7 +922,7 @@
   },
   {
     "name": "Gospel Ashore",
-    "file": "assets/audio/GospelAshore.mp3",
+    "file": "assets/audio/Other/GospelAshore.mp3",
     "composer": "Glitched 0ut",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -911,7 +931,7 @@
   },
   {
     "name": "Acapella Ashore",
-    "file": "assets/audio/HumbleAshoreAcapella.mp3",
+    "file": "assets/audio/Other/HumbleAshoreAcapella.mp3",
     "composer": "Glitched 0ut",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -920,7 +940,7 @@
   },
   {
     "name": "Sussy Ashore",
-    "file": "assets/audio/SussyAshore.mp3",
+    "file": "assets/audio/Other/SussyAshore.mp3",
     "composer": "Glitched 0ut",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -929,7 +949,7 @@
   },
   {
     "name": "Desecration Chiptune",
-    "file": "assets/audio/DesecrationCT.mp3",
+    "file": "assets/audio/Other/DesecrationCT.mp3",
     "composer": "Jimm560",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -938,7 +958,7 @@
   },
   {
     "name": "Frenzy Ashore",
-    "file": "assets/audio/FrenzyAshore.mp3",
+    "file": "assets/audio/Other/FrenzyAshore.mp3",
     "composer": "Glitched 0ut",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -947,7 +967,7 @@
   },
   {
     "name": "Skeptic Electric",
-    "file": "assets/audio/SkepticElectric.mp3",
+    "file": "assets/audio/Other/SkepticElectric.mp3",
     "composer": "Glitched 0ut",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -956,7 +976,7 @@
   },
   {
     "name": "Hectic Electric",
-    "file": "assets/audio/HecticElectric.mp3",
+    "file": "assets/audio/Other/HecticElectric.mp3",
     "composer": "Glitched 0ut",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -965,7 +985,7 @@
   },
   {
     "name": "Haptic Electric",
-    "file": "assets/audio/HapticElectric.mp3",
+    "file": "assets/audio/Other/HapticElectric.mp3",
     "composer": "Glitched 0ut",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -974,7 +994,7 @@
   },
   {
     "name": "Circuit Breaker",
-    "file": "assets/audio/CircuitBreaker.mp3",
+    "file": "assets/audio/Other/CircuitBreaker.mp3",
     "composer": "Glitched 0ut",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -983,7 +1003,7 @@
   },
   {
     "name": "Skibidi Electric",
-    "file": "assets/audio/SkibidiElectric.mp3",
+    "file": "assets/audio/Other/SkibidiElectric.mp3",
     "composer": "Glitched 0ut",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -992,7 +1012,7 @@
   },
   {
     "name": "Sparks of Hope",
-    "file": "assets/audio/SparksOfHope.mp3",
+    "file": "assets/audio/Other/SparksOfHope.mp3",
     "composer": "Glitched 0ut",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -1001,7 +1021,7 @@
   },
   {
     "name": "Crystaline Caverns",
-    "file": "assets/audio/CrystalineCaverns.mp3",
+    "file": "assets/audio/Other/CrystalineCaverns.mp3",
     "composer": "Ari",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -1010,7 +1030,7 @@
   },
   {
     "name": "Fury",
-    "file": "assets/audio/Fury.mp3",
+    "file": "assets/audio/Other/Fury.mp3",
     "composer": "Glitched 0ut",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -1019,7 +1039,7 @@
   },
   {
     "name": "Relocation",
-    "file": "assets/audio/Relocation.mp3",
+    "file": "assets/audio/Other/Relocation.mp3",
     "composer": "Glitched 0ut",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -1028,7 +1048,7 @@
   },
   {
     "name": "Despair",
-    "file": "assets/audio/Despair.mp3",
+    "file": "assets/audio/Other/Despair.mp3",
     "composer": "Glitched 0ut",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -1037,7 +1057,7 @@
   },
   {
     "name": "Demo",
-    "file": "assets/audio/Demo.mp3",
+    "file": "assets/audio/Other/Demo.mp3",
     "composer": "Glitched 0ut",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -1046,7 +1066,7 @@
   },
   {
     "name": "Haven",
-    "file": "assets/audio/Haven.mp3",
+    "file": "assets/audio/Other/Haven.mp3",
     "composer": "JakeDaCake",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -1055,7 +1075,7 @@
   },
   {
     "name": "Standstill",
-    "file": "assets/audio/Standstill.mp3",
+    "file": "assets/audio/Other/Standstill.mp3",
     "composer": "Glitched 0ut",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -1064,7 +1084,7 @@
   },
   {
     "name": "Carpet",
-    "file": "assets/audio/Carpet.mp3",
+    "file": "assets/audio/Other/Carpet.mp3",
     "composer": "Toby Fox",
     "themeType": "False Theme",
     "progress": "Composed",
@@ -1073,11 +1093,31 @@
   },
   {
     "name": "Voodoo",
-    "file": "assets/audio/static.mp3",
+    "file": "assets/audio/Other/static.mp3",
     "composer": "Cran_Bot",
     "themeType": "False Theme",
     "progress": "Composed",
     "description": "",
     "description-title": ""
+  },
+  {
+    "name": "Amalgam",
+    "file": "assets/audio/Other/Amalgam.mp3",
+    "composer": "Toby Fox",
+    "themeType": "Inspo Theme",
+    "progress": "Finalized",
+    "image": "assets/images/ui/covers/UT.png",
+    "description": "",
+    "description-title": "True Lab Battle Theme"
+  },
+  {
+    "name": "Creator",
+    "file": "assets/audio/Other/Creator.mp3",
+    "composer": "Lena Raine",
+    "themeType": "Inspo Theme",
+    "progress": "Finalized",
+    "image": "assets/images/ui/covers/MC.png",
+    "description": "",
+    "description-title": "Creator Music Disc"
   }
 ]

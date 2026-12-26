@@ -3,8 +3,8 @@ import { fetchMateBuckets, getMateStatus } from '../../utils/mateData.js'
 import { activateSkipStatic } from '../../utils/usePageStatic.js'
 import './timeline.css'
 
-const STATIC = 'assets/audio/static.mp3'
-const TWAILET = `${import.meta.env.BASE_URL}assets/audio/Twailet.mp3`
+const STATIC = 'assets/audio/Other/static.mp3'
+const TWAILET = `${import.meta.env.BASE_URL}assets/audio/Other/Twailet.mp3`
 const cursePatterns = [/shit/i,/ni[a-z]{2}er/i,/ni[a-z]{2}a/i,/f[a-z]ck/i,/d[a-z]mn/i,/[a-z]{2}tard/i,/cunt/i,/cum/i,/bitch/i]
 const discoveredKey = 'upro_submitted_accounts'
 const accountInputsKey = 'upro_submitted_account_inputs'

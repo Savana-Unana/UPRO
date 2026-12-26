@@ -17,7 +17,8 @@ function runPageScript() {
     "Overworld Theme": "#83c56a",
     "Battle Theme": "#ef7474",
     "Ace Theme": "#f1bd58",
-    "False Theme": "#b493e7"
+    "False Theme": "#b493e7",
+    "Inspo Theme": "#a0a0a0"
   };
 
   const DEFAULT_MODE = "ost";
@@ -156,7 +157,7 @@ function runPageScript() {
     const primaryColor = THEME_COLORS[themeType] || FALLBACK_COLOR;
     const file = typeof entry.file === "string" ? entry.file.trim() : "";
     const playable = Boolean(file);
-    const isNonCanonTrack = themeType === "False Theme";
+    const isNonCanonTrack = themeType === "False Theme" || themeType === "Inspo Theme";
     const isCanonTrack = playable && !isNonCanonTrack;
 
     return {

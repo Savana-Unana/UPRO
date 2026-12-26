@@ -85,6 +85,7 @@ export default function AnimatrixPage() {
       const versionPanel = document.getElementById("versionPanel");
       const versionOptionsEl = document.getElementById("versionOptions");
       const clearVersions = document.getElementById("clearVersions");
+      const versionBasis = document.getElementById("versionBasis");
       const databaseTabFilterWrapper = document.getElementById("databaseTabFilterWrapper");
       const databaseTabToggle = document.getElementById("databaseTabToggle");
       const databaseTabPanel = document.getElementById("databaseTabPanel");
@@ -1107,6 +1108,7 @@ export default function AnimatrixPage() {
         clearCheckboxes(genderOptionsEl);
         renderAnimatrix();
       });
+      versionBasis.addEventListener("change", () => renderAnimatrix());
       clearVersions.addEventListener("click", () => {
         clearCheckboxes(versionOptionsEl);
         renderAnimatrix();
@@ -1645,13 +1647,15 @@ export default function AnimatrixPage() {
 
       function versionsPassFilter(mate, selectedVersions) {
         if (!Array.isArray(selectedVersions) || !selectedVersions.length) return true;
-        const versions = getMateVersions(mate);
+        const versions = versionBasis.value === "catchable" && (mate.firstScannableUpdate || mate.firstWildCatchableUpdate)
+          ? [normalizeVersionLabel(mate.firstWildCatchableUpdate || "")]
+          : getMateVersions(mate);
         return selectedVersions.some(version => {
           const normalized = normalizeVersionLabel(version);
           const eventKey = getEventKey(mate);
           const mateMode = mate?.mode || mate?.__mode || currentMode;
-          if (normalized === "Update 10.5") {
-            return (mateMode === "event" && eventKey === "halloween") || (mateMode === currentMode && versions.includes("Update 10.5"));
+          if (normalized === "Update 9.5") {
+            return (mateMode === "event" && eventKey === "halloween") || (mateMode === currentMode && versions.includes("Update 9.5"));
           }
           if (normalized === "Update 0") {
             return (mateMode === "event" && eventKey === "fools") || (mateMode === currentMode && versions.includes("Update 0"));
@@ -1774,7 +1778,7 @@ export default function AnimatrixPage() {
           : sourceData;
         const selectedVersions = getCheckedValues(versionOptionsEl).map(normalizeVersionLabel);
         const eventVersions = new Set();
-        if (selectedVersions.includes("Update 10.5")) eventVersions.add("halloween");
+        if (selectedVersions.includes("Update 9.5")) eventVersions.add("halloween");
         if (selectedVersions.includes("Update 0")) eventVersions.add("fools");
         const matchingEvents = eventVersions.size
           ? (allData.event || []).filter(mate => eventVersions.has(getEventKey(mate))).map(mate => ({ ...mate, mode: "event" }))
@@ -1878,7 +1882,14 @@ export default function AnimatrixPage() {
             return true;
           });
 
-        if (term) {
+        const showResultCount = currentMode !== "base" || term || statsTypeFilter
+          || isRightClickSearchActive()
+          || getStageFilterValue() !== "all" || getStatusFilterValue() !== "all"
+          || versionBasis.value !== "scannable"
+          || [rawSelectedTypes, rawSelectedTypes2, selectedParas, selectedGenders,
+            selectedBonuses, selectedVersions, selectedBiomes, selectedSubBiomes,
+            getCheckedValues(sequenceOptionsEl)].some(values => values.length > 0);
+        if (showResultCount) {
           searchResultCount.textContent = `${filteredMates.length} ${filteredMates.length === 1 ? "result" : "results"}`;
           searchResultCount.hidden = false;
         } else {
@@ -2820,6 +2831,10 @@ export default function AnimatrixPage() {
         <div className="filter-panel" id="versionPanel" aria-hidden="true">
           <div className="panel-actions">
             <button id="clearVersions" className="clear-btn">Clear</button>
+            <select id="versionBasis" className="clear-btn" aria-label="Filter updates by">
+              <option value="scannable">Scannable</option>
+              <option value="catchable">Catchable</option>
+            </select>
           </div>
           <div className="options" id="versionOptions" />
         </div>

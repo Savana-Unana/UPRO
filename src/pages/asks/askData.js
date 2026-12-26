@@ -1,5 +1,5 @@
 export const characters = ['Skip', 'Chip', 'Dip', 'Pip', 'Zip', 'Herc', 'Marvin', 'Mom', 'Dad', 'Lumberjack', 'Hippie', 'Mysterious Trader', 'Kal']
-export const times = ['Pre-Update 1', ...Array.from({ length: 10 }, (_, i) => `Post-Update ${i + 1}`), 'Post-Update 10.5']
+export const times = ['Pre-Update 1', ...Array.from({ length: 9 }, (_, i) => `Post-Update ${i + 1}`), 'Post-Update 9.5']
 export const selectableTimes = times.slice(0, 2)
 
 export function listResponses(data) {

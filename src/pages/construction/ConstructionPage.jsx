@@ -60,7 +60,7 @@ export default function ConstructionPage() {
         </div>
         Under Construction
         <audio ref={audioRef} id="bg-audio" loop>
-          <source src="assets/audio/construction.mp3" type="audio/mpeg" />
+          <source src="assets/audio/Other/construction.mp3" type="audio/mpeg" />
           Your browser does not support the audio element.
         </audio>
       </div>
