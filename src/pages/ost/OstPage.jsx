@@ -61,7 +61,12 @@ body.ost-page select {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  align-items: center;
+  justify-content: space-between;
 }
+
+.ost-volume { display: inline-flex; align-items: center; gap: 12px; margin-left: auto; color: var(--ost-cyan); font-size: 2.1rem; font-weight: 800; }
+.ost-volume input { width: 170px; accent-color: var(--ost-cyan); cursor: pointer; }
 
 .ost-offload {
   display: inline-flex;
@@ -1261,6 +1266,7 @@ export default function OstPage() {
   const [isQueueOpen, setIsQueueOpen] = useState(false)
   const [offload, setOffload] = useState(ostPlayback.offload)
   const [loopTrackKey, setLoopTrackKey] = useState(ostPlayback.loopTrackKey)
+  const [volume, setVolume] = useState(1)
 
   useEffect(() => {
     const audio = getOstAudio()
@@ -1423,8 +1429,18 @@ export default function OstPage() {
   const playableFilteredTracks = useMemo(() => filteredTracks.filter(track => track.playable), [filteredTracks])
 
   useEffect(() => {
-    setOstSequence(playableTracks)
-  }, [playableTracks])
+    if (!tracks.length || !currentTrackKey) return
+    if (playableFilteredTracks.some(track => track.key === currentTrackKey)) return
+
+    audioRef.current?.pause()
+    setIsPlaying(false)
+    setCurrentTrackKey('')
+    setOstTrackKey('')
+  }, [currentTrackKey, playableFilteredTracks, tracks.length])
+
+  useEffect(() => {
+    setOstSequence(playableFilteredTracks)
+  }, [playableFilteredTracks])
 
   const totalDuration = playableTracks.reduce((total, track) => total + (durations[track.key] || 0), 0)
   const currentDuration = durations[currentTrack?.key] || 0
@@ -1484,8 +1500,12 @@ export default function OstPage() {
     }
   }, [currentTrack, isPlaying])
 
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = volume
+  }, [volume])
+
   function getCurrentIndex(trackList = playableFilteredTracks) {
-    return Math.max(trackList.findIndex(track => track.key === currentTrack?.key), 0)
+    return trackList.findIndex(track => track.key === currentTrack?.key)
   }
 
   function stopLoop() {
@@ -1541,7 +1561,8 @@ export default function OstPage() {
       const track = playableTracks.find(item => item.name === section.song)
       if (!track) continue
       setActiveSection(section)
-      if (section === currentSegment) audioRef.current.currentTime = section.start
+      if (audioRef.current) audioRef.current.currentTime = section.start
+      setCurrentTime(section.start)
       playTrack(track)
       return track
     }
@@ -1550,17 +1571,17 @@ export default function OstPage() {
 
   function playPreviousTrack() {
     if (currentSegment && !queue.length) return stepMotif(-1)
-    const trackList = queue.length ? playableFilteredTracks : playableTracks
+    const trackList = playableFilteredTracks
     if (!trackList.length) return null
     const currentIndex = getCurrentIndex(trackList)
-    const previousTrack = trackList[currentIndex === 0 && !queue.length ? trackList.length - 1 : Math.max(currentIndex - 1, 0)]
+    const previousTrack = trackList[currentIndex < 0 || currentIndex === 0 ? trackList.length - 1 : currentIndex - 1]
     playTrack(previousTrack)
     return previousTrack
   }
 
   function playNextTrack() {
     if (currentSegment && !queue.length) return stepMotif(1)
-    const trackList = playableTracks
+    const trackList = playableFilteredTracks
     if (!trackList.length) return null
 
     if (queue.length > 0) {
@@ -1571,7 +1592,7 @@ export default function OstPage() {
     }
 
     const currentIndex = getCurrentIndex(trackList)
-    const nextTrack = trackList[currentIndex >= trackList.length - 1 ? 0 : currentIndex + 1]
+    const nextTrack = trackList[currentIndex < 0 || currentIndex >= trackList.length - 1 ? 0 : currentIndex + 1]
     playTrack(nextTrack)
     return nextTrack
   }
@@ -1667,6 +1688,20 @@ export default function OstPage() {
     }
   }, [currentSegment, currentMotif, currentTrack, loopTrackKey, playableTracks, queue, queueMode])
 
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio || !isPlaying) return undefined
+
+    let frameId
+    const syncProgress = () => {
+      setCurrentTime(audio.currentTime)
+      frameId = requestAnimationFrame(syncProgress)
+    }
+
+    frameId = requestAnimationFrame(syncProgress)
+    return () => cancelAnimationFrame(frameId)
+  }, [isPlaying])
+
   function resetFilters() {
     setSearchQuery('')
     setSelectedComposer([])
@@ -1702,6 +1737,10 @@ export default function OstPage() {
                   setOffload(event.target.checked)
                 }} />
                 Offload
+              </label>
+              <label className="ost-volume">
+                <span aria-hidden="true">Volume</span>
+                <input type="range" min="0" max="1" step="0.01" value={volume} onChange={event => setVolume(Number(event.target.value))} aria-label="Volume" />
               </label>
             </nav>
           </header>
